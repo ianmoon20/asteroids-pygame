@@ -26,11 +26,14 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-            # tick delays the game to make it run at the desired frame-rate. Also it returns the time since it's last call
-            # This means if we divide it by 1000 we can get the number of seconds that have passed since the last frame was generated.
+        player.update(dt)
+
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
+
+        # tick delays the game to make it run at the desired frame-rate. Also it returns the time since it's last call
+        # This means if we divide it by 1000 we can get the number of seconds that have passed since the last frame was generated.
         dt = clock.tick(TICK_RATE) / 1000
 
 
