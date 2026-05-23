@@ -32,8 +32,9 @@ class Player(CircleShape):
 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
-        self.position += forward * (self.speed * dt)
-        if abs(self.speed) < 5.0 and abs(self.speed) > -5.0:
+        self.position += forward * self.speed * dt
+
+        if abs(self.speed) < 5.0:
             self.speed = 0.0
         elif self.speed > 0.0:
             self.speed = clamp(
@@ -57,15 +58,16 @@ class Player(CircleShape):
             self.rotation += PLAYER_TURN_SPEED * dt
         if keys[pygame.K_w]:
             self.speed = clamp(
-                self.speed + PLAYER_ACCELERATION * dt,
+                self.speed + (PLAYER_ACCELERATION * dt),
                 -PLAYER_MAX_SPEED,
                 PLAYER_MAX_SPEED,
             )
         if keys[pygame.K_s]:
             self.speed = clamp(
-                self.speed - PLAYER_ACCELERATION * dt,
+                self.speed - (PLAYER_ACCELERATION * dt),
                 -PLAYER_MAX_SPEED,
                 PLAYER_MAX_SPEED,
             )
 
+        print(self.speed)
         self.move(dt)
