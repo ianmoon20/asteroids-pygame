@@ -48,7 +48,10 @@ def main():
 
             for shot in shots:
                 if shot.collides_with(object):
-                    asteroids.remove(object)
+                    log_event("asteroid_shot")
+
+                    shot.kill()
+                    object.split()
 
         updatable.update(dt)
 
