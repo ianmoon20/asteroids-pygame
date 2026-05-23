@@ -1,12 +1,13 @@
-from sqlite3.dbapi2 import TimeFromTicks
+import sys
 
 import pygame
 
 from asteroid import Asteroid
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
-from player import Player
 from asteroidfield import AsteroidField
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from logger import log_event, log_state
+from player import Player
+from shot import Shot
 
 
 def main():
@@ -23,12 +24,14 @@ def main():
     # Adding groups for updating and drawing,
     # These will be attached to by all relevant object classes
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (updatable, drawable, asteroids)
-    AsteroidField.containers = (updatable)
+    Shot.containers = (updatable, drawable, shots)
+    AsteroidField.containers = updatable
     asteroidField = AsteroidField()
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
@@ -37,6 +40,15 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        for object in asteroids:
+            if player.collides_with(object):
+                log_event("player_hit")
+                sys.exit()
+
+            for shot in shots:
+                if shot.collides_with(object):
+                    asteroids.remove(object)
 
         updatable.update(dt)
 
